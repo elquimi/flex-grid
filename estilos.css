@@ -1,0 +1,91 @@
+/* Estilos generales */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 10px;
+    background-color: #f0f0f0;
+}
+
+/* 
+ * Contenedor principal 
+ * Usamos Grid para definir las áreas de la página
+ */
+landing-page {
+    display: grid;
+    /* Definimos 3 columnas: barra lateral izquierda, contenido principal, barra lateral derecha */
+    grid-template-columns: 200px 1fr 200px;
+    /* Definimos las filas: cabecera, contenido, pie */
+    grid-template-rows: auto 1fr auto;
+    /* Asignamos los nombres a las áreas */
+    grid-template-areas:
+        "header header header"
+        "sidebar-left body sidebar-right"
+        "footer footer footer";
+    gap: 15px;
+    min-height: 80vh;
+}
+
+/* Estilos comunes para todos los elementos de la landing page */
+landing-page__cabecera,
+landing-page__lateral-izquierdo,
+landing-page__cuerpo,
+landing-page__lateralDerecho,
+landing-page__pie {
+    padding: 20px;
+    border: 1px solid #ccc;
+    background-color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* Asignación de áreas y colores específicos */
+
+/* Cabecera */
+landing-page__cabecera {
+    grid-area: header;
+    background-color: #ffcccc; /* Rojo claro */
+    color: #333;
+}
+
+/* Barra lateral izquierda */
+landing-page__lateral-izquierdo {
+    grid-area: sidebar-left;
+    background-color: #ccffcc; /* Verde claro */
+}
+
+/* Cuerpo principal */
+landing-page__cuerpo {
+    grid-area: body;
+    background-color: #ffffcc; /* Amarillo claro */
+    font-size: 1.5em; /* Destacar contenido */
+}
+
+/* Barra lateral derecha */
+landing-page__lateralDerecho {
+    grid-area: sidebar-right;
+    background-color: #ccccff; /* Azul claro */
+}
+
+/* Pie de página */
+landing-page__pie {
+    grid-area: footer;
+    background-color: #ddd; /* Gris */
+}
+
+/* Diseño Responsive para móviles */
+@media (max-width: 768px) {
+    landing-page {
+        /* Cambiamos a una sola columna */
+        grid-template-columns: 1fr;
+        /* Reordenamos las áreas para que se apilen */
+        grid-template-areas:
+            "header"
+            "body"
+            "sidebar-left"
+            "sidebar-right"
+            "footer";
+    }
+}
